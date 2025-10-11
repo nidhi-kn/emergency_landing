@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VyomRaksha AI | Risk Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for slider tracks */
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #d1d5db; /* gray-300 */
+        }
+        input[type="range"]::-moz-range-track {
+            background: #d1d5db; /* gray-300 */
+        }
+        /* Custom styles for slider thumbs */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #0d9488; /* teal-600 */
+            cursor: pointer;
+            border-radius: 50%;
+            margin-top: -6px; /* Center thumb on track */
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #0d9488; /* teal-600 */
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="antialiased bg-gray-50 text-gray-800">
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl text-teal-600 transform -rotate-45">&#9992;</span>
+                <div class="text-2xl font-bold text-gray-800 leading-none">
+                    <span class="text-teal-700">Vyom</span
+                    ><span class="text-gray-800">Raksha AI</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="{{url_for('learning')}}" class="text-gray-600 hover:text-teal-600 font-medium py-2">&larr; Back to Learning Center</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <h1 class="text-4xl font-extrabold text-gray-800">
+                    Risk Factor Weight Simulator
+                </h1>
+                <p class="mt-2 text-lg text-gray-600">
+                    Adjust the weight (importance) of each risk factor to see how the AI's final safety score changes for a fixed emergency scenario.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- Sliders for weights -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 space-y-6">
+                    <div>
+                        <label for="runway-weight" class="flex justify-between font-semibold text-gray-700 mb-1">
+                            <span>Runway Length</span>
+                            <span id="runway-weight-value" class="text-teal-600 font-bold">50%</span>
+                        </label>
+                        <input id="runway-weight" type="range" min="1" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                     <div>
+                        <label for="crosswind-weight" class="flex justify-between font-semibold text-gray-700 mb-1">
+                            <span>Crosswind</span>
+                            <span id="crosswind-weight-value" class="text-teal-600 font-bold">50%</span>
+                        </label>
+                        <input id="crosswind-weight" type="range" min="1" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                     <div>
+                        <label for="terrain-weight" class="flex justify-between font-semibold text-gray-700 mb-1">
+                            <span>Terrain Flatness</span>
+                            <span id="terrain-weight-value" class="text-teal-600 font-bold">50%</span>
+                        </label>
+                        <input id="terrain-weight" type="range" min="1" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                     <div>
+                        <label for="weather-weight" class="flex justify-between font-semibold text-gray-700 mb-1">
+                            <span>Weather (Visibility)</span>
+                            <span id="weather-weight-value" class="text-teal-600 font-bold">50%</span>
+                        </label>
+                        <input id="weather-weight" type="range" min="1" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                </div>
+
+                <!-- Score Display -->
+                <div id="score-card" class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col justify-center items-center h-full transition-colors duration-300">
+                    <h2 class="text-2xl font-bold text-gray-700 mb-2">Overall Safety Score</h2>
+                    <p id="safety-score" class="text-7xl font-extrabold text-teal-600">85</p>
+                    <p id="score-description" class="mt-2 text-lg font-medium text-gray-600">Optimal</p>
+                    <p class="text-sm text-gray-500 mt-4">This score represents the AI's confidence in this landing site given the current factor weights and a fixed scenario.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/risk_factor_simulator.js') }}">
+        // --- DOM Elements ---
+        const runwayWeightSlider = document.getElementById('runway-weight');
+        const crosswindWeightSlider = document.getElementById('crosswind-weight');
+        const terrainWeightSlider = document.getElementById('terrain-weight');
+        const weatherWeightSlider = document.getElementById('weather-weight');
+
+        const runwayWeightValue = document.getElementById('runway-weight-value');
+        const crosswindWeightValue = document.getElementById('crosswind-weight-value');
+        const terrainWeightValue = document.getElementById('terrain-weight-value');
+        const weatherWeightValue = document.getElementById('weather-weight-value');
+
+        const scoreCard = document.getElementById('score-card');
+        const safetyScoreDisplay = document.getElementById('safety-score');
+        const scoreDescriptionDisplay = document.getElementById('score-description');
+
+        // --- Fixed Scenario Conditions (0.0 to 1.0) ---
+        // These represent a single, unchanging emergency situation.
+        const SCENARIO_CONDITIONS = {
+            runway: 0.9,    // A long runway is available (Good)
+            crosswind: 0.6, // Moderate crosswind (Challenging)
+            terrain: 0.8,   // Mostly flat terrain (Good)
+            weather: 0.7    // Decent visibility (Fair)
+        };
+
+        // --- Calculation and UI Update Logic ---
+        function calculateSafetyScore() {
+            // Get current weight values from sliders
+            const weights = {
+                runway: parseInt(runwayWeightSlider.value),
+                crosswind: parseInt(crosswindWeightSlider.value),
+                terrain: parseInt(terrainWeightSlider.value),
+                weather: parseInt(weatherWeightSlider.value)
+            };
+
+            // Calculate the total weight to normalize the values
+            const totalWeight = weights.runway + weights.crosswind + weights.terrain + weights.weather;
+
+            // Calculate the weighted score for each factor
+            // For negative factors like crosswind, a higher condition value is worse, so we invert its contribution (1 - condition).
+            const runwayScore = (weights.runway / totalWeight) * SCENARIO_CONDITIONS.runway;
+            const crosswindScore = (weights.crosswind / totalWeight) * (1 - SCENARIO_CONDITIONS.crosswind);
+            const terrainScore = (weights.terrain / totalWeight) * SCENARIO_CONDITIONS.terrain;
+            const weatherScore = (weights.weather / totalWeight) * SCENARIO_CONDITIONS.weather;
+
+            // The final score is the sum of the weighted scores, scaled to 100
+            const finalScore = Math.round((runwayScore + crosswindScore + terrainScore + weatherScore) * 100);
+
+            updateUI(finalScore, weights);
+        }
+
+        function updateUI(score, weights) {
+            // Update slider value displays
+            runwayWeightValue.textContent = `${weights.runway}%`;
+            crosswindWeightValue.textContent = `${weights.crosswind}%`;
+            terrainWeightValue.textContent = `${weights.terrain}%`;
+            weatherWeightValue.textContent = `${weights.weather}%`;
+            
+            // Update the main score display
+            safetyScoreDisplay.textContent = score;
+
+            // Update score description and color based on the score
+            scoreCard.classList.remove('bg-green-100', 'border-green-300', 'bg-yellow-100', 'border-yellow-300', 'bg-red-100', 'border-red-300');
+            safetyScoreDisplay.classList.remove('text-green-600', 'text-yellow-600', 'text-red-600');
+            
+            if (score >= 80) {
+                scoreDescriptionDisplay.textContent = 'Optimal';
+                scoreCard.classList.add('bg-green-100', 'border-green-300');
+                safetyScoreDisplay.classList.add('text-green-600');
+            } else if (score >= 60) {
+                scoreDescriptionDisplay.textContent = 'Acceptable';
+                scoreCard.classList.add('bg-yellow-100', 'border-yellow-300');
+                safetyScoreDisplay.classList.add('text-yellow-600');
+            } else {
+                scoreDescriptionDisplay.textContent = 'Marginal';
+                scoreCard.classList.add('bg-red-100', 'border-red-300');
+                safetyScoreDisplay.classList.add('text-red-600');
+            }
+        }
+
+        // --- Event Listeners ---
+        const sliders = [runwayWeightSlider, crosswindWeightSlider, terrainWeightSlider, weatherWeightSlider];
+        sliders.forEach(slider => {
+            slider.addEventListener('input', calculateSafetyScore);
+        });
+
+        // --- Initial Calculation on Load ---
+        window.addEventListener('load', calculateSafetyScore);
+    </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live Radar - My Position</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: #000; font-family: monospace; color: #FFD700;
+    }
+    #map { height: 100%; width: 100%; }
+
+    #info {
+      position: fixed; bottom: 30px; left: 20px;
+      background: rgba(0,0,0,0.6); padding: 12px 16px;
+      border-radius: 10px; color: #FFD700; font-size: 14px;
+      width: 180px; z-index: 9999; box-shadow: 0 0 8px rgba(255,215,0,0.3);
+    }
+
+    #status {
+      position: fixed; top: 55px; right: 20px;
+      background: rgba(0,0,0,0.6); padding: 6px 14px;
+      border-radius: 10px; font-size: 14px; color: #FFD700; z-index: 9999;
+    }
+
+    #logout-btn {
+      position: fixed; top: 10px; right: 20px;
+      background: #222; color: #FFD700;
+      border: 1px solid #FFD700; border-radius: 8px;
+      padding: 8px 16px; cursor: pointer; font-weight: bold; z-index: 10000;
+      transition: 0.2s ease;
+    }
+    #logout-btn:hover { background: #FFD700; color: #000; }
+
+    #emergency-btn {
+      position: fixed; bottom: 30px; left: 50%;
+      transform: translateX(-50%); background: red; color: white;
+      font-weight: bold; border: none; border-radius: 50px;
+      padding: 14px 32px; font-size: 16px; cursor: pointer; z-index: 9999;
+      box-shadow: 0px 0px 12px rgba(255, 0, 0, 0.8);
+    }
+    #emergency-btn:hover { background: darkred; }
+
+    /* Loading overlay */
+     /* === Modern Emergency Loader === */
+#loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #000 60%, #0a0a0a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 9999;
+  color: #FFD700;
+  animation: fadeIn 0.4s ease-in-out;
+  overflow: hidden;
+}
+
+.loader-wrapper {
+  text-align: center;
+}
+
+.radar {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+  background: radial-gradient(circle, rgba(255,215,0,0.1) 10%, transparent 11%) repeat;
+  background-size: 10px 10px;
+  overflow: hidden;
+}
+
+.radar::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.sweep {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,215,0,0.3), rgba(255,215,0,0));
+  transform-origin: left center;
+  animation: sweep 2s linear infinite;
+}
+
+@keyframes sweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loader-text {
+  margin-top: 30px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.loader-text h2 {
+  font-size: 1.4em;
+  color: #FFD700;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.loader-text p {
+  color: #ccc;
+  font-size: 1em;
+}
+
+.dots span {
+  display: inline-block;
+  animation: blink 1.4s infinite;
+  font-size: 1.4em;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
+
+.fade-out {
+  animation: fadeOut 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: scale(0.98); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="loading-overlay">⏳ Calculating emergency landing options...</div>
+
+  <a href="{{ url_for('logout') }}">
+    <button id="logout-btn">🔒 Logout</button>
+  </a>
+
+  <div id="status">🛰 Locating...</div>
+
+  <div id="info">
+    <b>📍 Live Flight Data</b><br>
+    Speed: <span id="speed">--</span> knots<br>
+    Altitude: <span id="altitude">--</span> m<br>
+    Type: <span id="type">{{ flight_type }}</span>
+  </div>
+
+  <button id="emergency-btn">🚨 EMERGENCY</button>
+
+  <script>
+  let map, radarLayer, userMarker;
+  const statusBox = document.getElementById('status');
+  const speedSpan = document.getElementById('speed');
+  const altitudeSpan = document.getElementById('altitude');
+
+  const airports = {{ airports|tojson|safe }};
+
+  function rankColor(rank, maxRank) {
+    // Green (rank 1) → Red (rank max)
+    const ratio = (rank - 1) / (maxRank - 1);
+    const r = Math.round(255 * ratio);
+    const g = Math.round(255 * (1 - ratio));
+    return `rgb(${r},${g},0)`;
+  }
+
+  function initMap(lat, lon) {
+    map = L.map('map', { zoomControl: true, attributionControl: false })
+      .setView([lat, lon], 6);
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19
+    }).addTo(map);
+
+    userMarker = L.circleMarker([lat, lon], {
+      radius: 10,
+      color: "#FFD700",
+      fillColor: "#FFD700",
+      fillOpacity: 0.9
+    }).addTo(map)
+      .bindPopup("<b>Your Live Position</b><br>Speed: -- knots<br>Altitude: -- m");
+
+    // Plot ranked airports
+    if (airports.length > 0) {
+      const maxRank = Math.max(...airports.map(a => a.rank));
+      airports.forEach(a => {
+        const color = rankColor(a.rank, maxRank);
+
+        const marker = L.circleMarker(a.coords, {
+          radius: 8,
+          color: color,
+          fillColor: color,
+          fillOpacity: 0.9
+        }).addTo(map)
+          .bindPopup(`<b>🏁 Rank ${a.rank}</b><br>${a.name}<br>✈️ ${a.code}`);
+
+        // Draw line from current position → airport
+        L.polyline([ [lat, lon], a.coords ], {
+          color: color,
+          weight: 2,
+          opacity: 0.8,
+          dashArray: "4 6"
+        }).addTo(map);
+      });
+    }
+
+    updateRadar();
+    setInterval(updateRadar, 2 * 60 * 1000);
+  }
+
+  async function updateRadar() {
+    try {
+      const response = await fetch(`https://api.rainviewer.com/public/weather-maps.json?nocache=${Date.now()}`);
+      const data = await response.json();
+
+      let frames = data.radar.nowcast.length ? data.radar.nowcast : data.radar.past;
+      let latest = frames[frames.length - 1];
+      const radarUrl = `https://tilecache.rainviewer.com/v2/radar/${latest.path}/256/{z}/{x}/{y}/2/1_1.png`;
+
+      if (radarLayer) map.removeLayer(radarLayer);
+      radarLayer = L.tileLayer(radarUrl, { opacity: 0.75 }).addTo(map);
+
+      const frameTime = new Date(latest.time * 1000);
+      statusBox.textContent = `📡 Radar updated: ${frameTime.toLocaleTimeString()}`;
+    } catch {
+      statusBox.textContent = "⚠️ Error loading radar";
+    }
+  }
+
+  // Track user position
+  if ("geolocation" in navigator) {
+    navigator.geolocation.watchPosition(
+      (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        const speedMps = pos.coords.speed ?? 0;
+        const altitude = pos.coords.altitude ?? 0;
+        const speedKnots = (speedMps * 1.94384).toFixed(1);
+
+        speedSpan.textContent = speedKnots;
+        altitudeSpan.textContent = altitude.toFixed(1);
+
+        if (userMarker) {
+          userMarker.setLatLng([lat, lon]);
+          userMarker.setPopupContent(`
+            <b>Your Live Position</b><br>
+            Speed: ${speedKnots} knots<br>
+            Altitude: ${altitude.toFixed(1)} m
+          `);
+        } else {
+          initMap(lat, lon);
+        }
+      },
+      (err) => {
+        console.warn("Location error:", err);
+        statusBox.textContent = "⚠️ Could not get location";
+        initMap(20.5937, 78.9629); // fallback: India
+      },
+      { enableHighAccuracy: true, maximumAge: 1000, timeout: 5000 }
+    );
+  } else {
+    statusBox.textContent = "⚠️ Geolocation not supported.";
+    initMap(20.5937, 78.9629);
+  }
+
+ // Emergency button
+const emergencyBtn = document.getElementById('emergency-btn');
+emergencyBtn.addEventListener('click', async () => {
+  if (!userMarker) {
+    alert("⚠️ Location not available yet!");
+    return;
+  }
+
+  const { lat, lng } = userMarker.getLatLng();
+
+  // Create animated loading overlay
+  const loader = document.createElement('div');
+  loader.id = 'loader-overlay';
+  loader.innerHTML = `
+    <div class="loader-wrapper">
+      <div class="radar">
+        <div class="sweep"></div>
+      </div>
+      <div class="loader-text">
+        <h2>🛰️ Initiating Emergency Protocol</h2>
+        <p>Analyzing safest landing options...</p>
+        <div class="dots"><span>.</span><span>.</span><span>.</span></div>
+      </div>
+    </div>`;
+  document.body.appendChild(loader);
+
+  try {
+    const response = await fetch('/emergency', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        latitude: lat,
+        longitude: lng,
+        timestamp: new Date().toISOString()
+      })
+    });
+
+    const result = await response.json();
+    if (result.status === "success") {
+      loader.classList.add("fade-out");
+      setTimeout(() => window.location.reload(), 700);
+    } else {
+      alert("❌ Emergency failed to process.");
+      loader.remove();
+    }
+  } catch (err) {
+    console.error('Error sending emergency:', err);
+    alert("⚠️ Could not reach server.");
+    loader.remove();
+  }
+});
+
+</script>
+</body>
+</html>

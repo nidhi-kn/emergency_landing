@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyomRaksha AI | Learning Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/learning.css') }}">
+</head>
+
+<body class="antialiased">
+  <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl text-teal-600 transform -rotate-45">&#9992;</span> 
+                <div class="text-2xl font-bold text-gray-800 leading-none">
+                    <span class="text-teal-700">Vyom</span><span class="text-gray-800">Raksha AI</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4 h-full">
+                <div class="hidden md:flex space-x-6 items-center h-full">
+                    <a href="{{url_for('home')}}" class="nav-link text-gray-600 hover:text-teal-600 font-medium py-2 flex items-center h-full">home</a>
+                    <a href="{{url_for('about_us')}}" class="nav-link text-gray-600 hover:text-teal-600 font-medium py-2 flex items-center h-full">About Us</a>
+                    <a href="{{url_for('map')}}" class="nav-link text-gray-600 hover:text-teal-600 font-medium py-2 flex items-center h-full">Map</a>
+                </div>
+                
+                <a href="{{url_for('login')}}" class="text-gray-600 hover:text-teal-600 font-medium hidden sm:block py-2 flex items-center h-full">Login</a>
+                <a href="{{url_for('register')}}" class="bg-teal-600 text-white font-medium py-2 px-4 rounded-full hover:bg-teal-700 transition-colors duration-300 shadow-md">Register</a>
+            </div>
+        </nav>
+    </header>
+
+  <main class="container mx-auto px-6 py-12">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-extrabold text-gray-800">
+        VyomRaksha AI Learning Center
+      </h1>
+      <p class="mt-2 text-lg text-gray-600 max-w-3xl mx-auto">
+        Comprehensive resources for pilots, engineers, and regulators to master the theory,
+        operation, and validation of the AI decision-support system.
+      </p>
+    </div>
+
+    <!-- Video Tutorials Section -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-teal-700 section-header">Video Tutorials & Demos</h2>
+      <p class="text-gray-600 mb-6">
+        Watch the operational flow and in-cockpit integration demonstrations for practical
+        understanding.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="card-link bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+          <div
+            class="aspect-video bg-gray-300 rounded-lg flex items-center justify-center text-gray-700 font-bold mb-4"
+          >
+            <span class="text-4xl">&#9658;</span> Video Placeholder (Operational Flow)
+          </div>
+          <h3 class="text-xl font-semibold text-gray-800">
+            Deployment Protocol: From Engine Failure to Ranked Site
+          </h3>
+          <p class="text-sm text-gray-500 mt-1">
+            A step-by-step visual guide detailing how VyomRaksha AI processes an emergency and
+            presents options.
+          </p>
+          <a href="#" class="inline-block mt-3 text-teal-600 hover:text-teal-800 font-medium text-sm"
+            >Watch Now &rarr;</a
+          >
+        </div>
+
+        <div class="card-link bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+          <div
+            class="aspect-video bg-gray-300 rounded-lg flex items-center justify-center text-gray-700 font-bold mb-4"
+          >
+            <span class="text-4xl">&#9658;</span> Video Placeholder (Data Synthesis)
+          </div>
+          <h3 class="text-xl font-semibold text-gray-800">
+            Synthesizing Safety: The Data Core Explained
+          </h3>
+          <p class="text-sm text-gray-500 mt-1">
+            Deep dive into how real-time weather, terrain, and airport data streams are fused and
+            analyzed by the ML model.
+          </p>
+          <a href="#" class="inline-block mt-3 text-teal-600 hover:text-teal-800 font-medium text-sm"
+            >Watch Now &rarr;</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section class="mb-16">
+      <h2 class="text-3xl font-bold text-teal-700 section-header">Technical Documents & Guides</h2>
+      <p class="text-gray-600 mb-6">
+        Download essential documentation for regulatory submission, technical integration, and
+        comprehensive training.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          class="card-link bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex flex-col items-center text-center"
+        >
+          <span class="text-6xl text-blue-500 mb-3">&#128196;</span>
+          <h3 class="text-lg font-semibold text-gray-800">Pilot Quick Reference Guide (QRG)</h3>
+          <p class="text-sm text-gray-500 mt-1 flex-grow">
+            Concise procedures for immediate action and utilizing the AI interface during emergency
+            descent.
+          </p>
+          <a href="#" class="mt-4 bg-teal-500 text-white py-2 px-4 rounded-full text-sm hover:bg-teal-600"
+            >Download PDF</a
+          >
+        </div>
+
+        <div
+          class="card-link bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex flex-col items-center text-center"
+        >
+          <span class="text-6xl text-red-500 mb-3">&#128195;</span>
+          <h3 class="text-lg font-semibold text-gray-800">Risk Assessment Methodology</h3>
+          <p class="text-sm text-gray-500 mt-1 flex-grow">
+            Detailed explanation of the multi-variable risk model, factor weightings, and validation
+            procedures.
+          </p>
+          <a href="#" class="mt-4 bg-teal-500 text-white py-2 px-4 rounded-full text-sm hover:bg-teal-600"
+            >Download DOCX</a
+          >
+        </div>
+
+        <div
+          class="card-link bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex flex-col items-center text-center"
+        >
+          <span class="text-6xl text-yellow-500 mb-3">&#128198;</span>
+          <h3 class="text-lg font-semibold text-gray-800">FAA/EASA Compliance Checklist</h3>
+          <p class="text-sm text-gray-500 mt-1 flex-grow">
+            Documentation outlining compliance strategies for integration into flight management
+            systems (FMS).
+          </p>
+          <a href="#" class="mt-4 bg-teal-500 text-white py-2 px-4 rounded-full text-sm hover:bg-teal-600"
+            >Download ZIP</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tools Section -->
+    <section>
+      <h2 class="text-3xl font-bold text-teal-700 section-header">Interactive Learning Tools</h2>
+      <p class="text-gray-600 mb-6">
+        Engage directly with the core logic to solidify your understanding of how VyomRaksha AI
+        prioritizes safety.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <a
+          href="{{url_for('checklist_builder')}}"
+          class="card-link block bg-teal-100 p-6 rounded-xl shadow-lg border-2 border-teal-300 hover:border-teal-500"
+        >
+          <h3 class="text-2xl font-bold text-teal-800 flex items-center">
+            <span class="mr-3 text-3xl">&#128187;</span> Scenario-Based Checklist Builder
+          </h3>
+          <p class="text-teal-700 mt-2">
+            Use the integrated AI planner to practice generating immediate, prioritized pilot actions
+            for any failure scenario.
+          </p>
+          <p class="text-xs text-teal-600 mt-3 font-semibold">Launch Interactive Tool &rarr;</p>
+        </a>
+
+        <a
+          href="{{url_for('risk_factor_simulator')}}"
+          class="card-link block bg-blue-100 p-6 rounded-xl shadow-lg border-2 border-blue-300 hover:border-blue-500"
+        >
+          <h3 class="text-2xl font-bold text-blue-800 flex items-center">
+            <span class="mr-3 text-3xl">&#128200;</span> Risk Factor Weight Simulator
+          </h3>
+          <p class="text-blue-700 mt-2">
+            Experiment with adjusting the weightings (crosswind, terrain, runway length) to see how
+            the AI's final safety score changes.
+          </p>
+          <p class="text-xs text-blue-600 mt-3 font-semibold">Launch Simulator &rarr;</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chatbot Container -->
+  <div id="chatbot-container">
+    <div
+      id="chat-window"
+      class="absolute bottom-0 right-0 mb-20 mr-0 bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col border border-gray-200"
+    >
+      <div class="bg-teal-600 text-white p-3 font-semibold flex justify-between items-center">
+        <span>VyomRaksha AI Assistant &#10024;</span>
+        <button id="close-chat-btn" class="text-lg hover:text-teal-200">&times;</button>
+      </div>
+      <div id="chat-messages" class="flex-grow p-4 overflow-y-auto flex flex-col space-y-3">
+        <div class="message-ai p-2 max-w-[85%] text-sm">
+          Hello! I'm the VyomRaksha AI Assistant. Ask me about the project, its data, or the problem
+          it solves.
+        </div>
+      </div>
+      <div class="p-3 border-t border-gray-200 flex space-x-2">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="Ask a question..."
+          class="flex-grow p-2 border border-gray-300 rounded-lg text-sm focus:ring-teal-500 focus:border-teal-500 text-gray-800"
+        />
+        <button
+          id="chat-send-btn"
+          class="bg-teal-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-teal-700 transition-colors"
+        >
+          &#x27A4;
+        </button>
+      </div>
+    </div>
+    <button
+      id="chatbot-icon"
+      class="bg-teal-600 text-white rounded-full flex items-center justify-center text-3xl cursor-pointer"
+    >
+      &#9992;
+    </button>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/learning.js') }}">
+   
+  </script>
+</body>
+</html>

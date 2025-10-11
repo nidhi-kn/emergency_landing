@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VyomRaksha AI | About Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/aboutus.css') }}">
+</head>
+<body class="antialiased bg-gray-50 text-gray-800">
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl text-teal-600 transform -rotate-45">&#9992;</span> 
+                <div class="text-2xl font-bold text-gray-800 leading-none">
+                    <span class="text-teal-700">Vyom</span><span class="text-gray-800">Raksha AI</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4 h-full">
+                <div class="hidden md:flex space-x-6 items-center h-full">
+                    <a href="{{url_for('home')}}" class="nav-link text-gray-600 hover:text-teal-600 font-medium py-2 flex items-center h-full">home</a>
+                    <a href="{{url_for('learning')}}" class="nav-link text-gray-600 hover:text-teal-600 font-medium py-2 flex items-center h-full">Learning</a>
+                    <a href="{{url_for('map')}}" class="nav-link text-gray-600 hover:text-teal-600 font-medium py-2 flex items-center h-full">Map</a>
+                </div>
+                
+                <a href="{{url_for('login')}}" class="text-gray-600 hover:text-teal-600 font-medium hidden sm:block py-2 flex items-center h-full">Login</a>
+                <a href="{{url_for('register')}}" class="bg-teal-600 text-white font-medium py-2 px-4 rounded-full hover:bg-teal-700 transition-colors duration-300 shadow-md">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-extrabold text-gray-800">
+                    Meet the Innovators
+                </h1>
+                <p class="mt-2 text-lg text-gray-600 max-w-3xl mx-auto">
+                    We are a dedicated team of engineers, data scientists, and aviation experts united by a single mission: to make air travel fundamentally safer through intelligent technology.
+                </p>
+            </div>
+
+            <!-- Team Members Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Team Member 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center">
+                    <img class="w-32 h-32 rounded-full mb-4 object-cover" src="https://placehold.co/200x200/0d9488/FFFFFF?text=BS" alt="Profile picture of Anya Verma">
+                    <h3 class="text-xl font-bold text-gray-800">Bhuvan S</h3>
+                    <p class="text-md font-semibold text-teal-600">Project Lead & frontend and backend developer</p>
+                    <p class="text-sm text-gray-500 mt-2 flex-grow">
+                        Bhuvan spearheads the project, blending her expertise in frontend and backend development with a passion for aerospace safety.
+                    </p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center">
+                    <img class="w-32 h-32 rounded-full mb-4 object-cover" src="https://placehold.co/200x200/3b82f6/FFFFFF?text=HB" alt="Profile picture of Rohan Sharma">
+                    <h3 class="text-xl font-bold text-gray-800">Harshith B N</h3>
+                    <p class="text-md font-semibold text-teal-600">Lead ML Engineer</p>
+                    <p class="text-sm text-gray-500 mt-2 flex-grow">
+                        Harshith ensures our AI integrates seamlessly and safely with existing cockpit systems.
+                    </p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center">
+                    <img class="w-32 h-32 rounded-full mb-4 object-cover" src="https://placehold.co/200x200/ef4444/FFFFFF?text=ND" alt="Profile picture of Priya Gupta">
+                    <h3 class="text-xl font-bold text-gray-800">Nidhi K N</h3>
+                    <p class="text-md font-semibold text-teal-600">Lead Data Scientist</p>
+                    <p class="text-sm text-gray-500 mt-2 flex-grow">
+                        Nidhi is the mastermind behind our risk assessment model, turning complex datasets into life-saving insights.
+                    </p>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center">
+                    <img class="w-32 h-32 rounded-full mb-4 object-cover" src="https://placehold.co/200x200/f59e0b/FFFFFF?text=CH" alt="Profile picture of Vikram Kumar">
+                    <h3 class="text-xl font-bold text-gray-800">Chandini Naranya</h3>
+                    <p class="text-md font-semibold text-teal-600">Data Scientist</p>
+                    <p class="text-sm text-gray-500 mt-2 flex-grow">
+                    Chandini is the mastermind behind our risk assessment model, turning complex datasets into life-saving insights.</p>                    </p>
+                </div>
+
+                <!-- Team Member 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center">
+                    <img class="w-32 h-32 rounded-full mb-4 object-cover" src="https://placehold.co/200x200/8b5cf6/FFFFFF?text=PG" alt="Profile picture of Sofia Khan">
+                    <h3 class="text-xl font-bold text-gray-800">Palguni N</h3>
+                    <p class="text-md font-semibold text-teal-600">ML Engineer</p>
+                    <p class="text-sm text-gray-500 mt-2 flex-grow">
+                        Palguni ensures our AI integrates seamlessly and safely with existing cockpit systems.
+                    </p>
+                </div>
+
+                <!-- Team Member 6 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center">
+                    <img class="w-32 h-32 rounded-full mb-4 object-cover" src="https://placehold.co/200x200/10b981/FFFFFF?text=MN" alt="Profile picture of Arjun Desai">
+                    <h3 class="text-xl font-bold text-gray-800">Manya C S</h3>
+                    <p class="text-md font-semibold text-teal-600">FrontEnd Engineer</p>
+                    <p class="text-sm text-gray-500 mt-2 flex-grow">
+                        Manya builds and maintains the FrontEnd infrastructure that powers VyomRaksha AI.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+        <div id="chatbot-container">
+            <div id="chat-window" class="absolute bottom-0 right-0 mb-20 mr-0 bg-white rounded-lg shadow-2xl overflow-hidden flex flex-col border border-gray-200">
+                <div class="bg-teal-600 text-white p-3 font-semibold flex justify-between items-center">
+                    <span>VyomRaksha AI Assistant &#10024;</span>
+                    <button id="close-chat-btn" class="text-lg hover:text-teal-200">&times;</button>
+                </div>
+                <div id="chat-messages" class="flex-grow p-4 overflow-y-auto flex flex-col space-y-3">
+                    <div class="message-ai p-2 max-w-[85%] text-sm">Hello! I'm the VyomRaksha AI Assistant. Ask me about the project, its data, or the problem it solves.</div>
+                </div>
+                <div class="p-3 border-t border-gray-200 flex space-x-2">
+                    <input type="text" id="chat-input" placeholder="Ask a question..." class="flex-grow p-2 border border-gray-300 rounded-lg text-sm focus:ring-teal-500 focus:border-teal-500 text-gray-800">
+                    <button id="chat-send-btn" class="bg-teal-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-teal-700 transition-colors">
+                        &#x27A4;
+                    </button>
+                </div>
+            </div>
+            <button id="chatbot-icon" class="bg-teal-600 text-white rounded-full flex items-center justify-center text-3xl cursor-pointer">
+                &#9992; 
+            </button>
+        </div>
+    </main>
+    <script src="{{ url_for('static', filename='js/aboutus.js') }}"></script>
+</body>
+</html>
+

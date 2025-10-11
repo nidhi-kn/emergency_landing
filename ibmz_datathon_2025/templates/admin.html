@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VyomRaksha AI | Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-gray-800 text-white flex flex-col flex-shrink-0">
+        <div class="p-6 border-b border-gray-700 flex flex-col">
+            <a href="#" class="flex items-center space-x-2 cursor-pointer group" onclick="mockAction('Navigating to Home Page')">
+                <span class="text-3xl text-teal-400 transform -rotate-45">&#9992;</span>
+                <span class="text-xl font-bold group-hover:text-teal-400 transition-colors">VyomRaksha AI</span>
+            </a>
+            <span class="text-xs text-gray-500 mt-1">{{user}}</span>
+            <span class="text-xs text-gray-500 mt-1">Admin Panel</span>
+        </div>
+        <nav class="flex-grow p-4 space-y-2">
+            <a id="nav-dashboard" href="#" data-tab="dashboard" class="sidebar-link active block p-3 rounded-lg text-sm font-medium hover:bg-gray-700 border-l-4 border-transparent">
+                Dashboard
+            </a>
+            <a id="nav-data" href="#" data-tab="data-feeds" class="sidebar-link block p-3 rounded-lg text-sm font-medium hover:bg-gray-700 border-l-4 border-transparent">
+                Data Feeds
+            </a>
+            <a id="nav-model" href="#" data-tab="risk-model" class="sidebar-link block p-3 rounded-lg text-sm font-medium hover:bg-gray-700 border-l-4 border-transparent">
+                Risk Model Config
+            </a>
+            <a id="nav-management" href="#" data-tab="management" class="sidebar-link block p-3 rounded-lg text-sm font-medium hover:bg-gray-700 border-l-4 border-transparent">
+                User & Fleet Mgmt
+            </a>
+        </nav>
+        <div class="p-4 space-y-2">
+            <!-- Logout Button -->
+             <a href="{{url_for('logout')}}">
+            <button class="w-full bg-red-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-red-700 transition-colors duration-300 shadow-lg">
+                Logout
+            </button>
+            </a>
+            <div class="border-t border-gray-700 pt-2 text-xs text-gray-400">
+                <p>&copy; 2024 VyomRaksha AI</p>
+                <p>Admin User: pilot_a745</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-grow overflow-y-auto">
+        <!-- Header/Breadcrumbs -->
+        <header class="bg-white shadow-md p-4 flex justify-between items-center sticky top-0 z-10">
+            <button id="sidebar-toggle" class="md:hidden text-gray-700 focus:outline-none">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+       viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+  </svg>
+</button>
+
+            <h1 id="page-title" class="text-2xl font-semibold text-gray-800">Dashboard</h1>
+            <div class="text-sm text-gray-500">
+                System Status: <span id="system-status" class="font-semibold text-green-600">&#9679; Operational</span>
+            </div>
+        </header>
+
+        <!-- Dynamic Content -->
+        <div class="p-8">
+
+            <!-- DASHBOARD Section -->
+            <section id="dashboard" class="content-section active space-y-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-teal-500">
+                        <p class="text-sm text-gray-500">Total Deployments</p>
+                        <p class="text-3xl font-bold text-gray-800 mt-1">1,452</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-teal-500">
+                        <p class="text-sm text-gray-500">AI Latency (Avg.)</p>
+                        <p class="text-3xl font-bold text-gray-800 mt-1">1.2 <span class="text-lg font-normal text-gray-600">sec</span></p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-teal-500">
+                        <p class="text-sm text-gray-500">Critical Alerts (24h)</p>
+                        <p class="text-3xl font-bold text-red-500 mt-1">0</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-teal-500">
+                        <p class="text-sm text-gray-500">Dataset Freshness</p>
+                        <p class="text-3xl font-bold text-gray-800 mt-1">99.8%</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-lg font-semibold mb-4">System Latency (Last 7 Days)</h3>
+                        <div class="chart-container">
+                            <canvas id="latencyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-lg font-semibold mb-4">Landing Site Ranking Distribution</h3>
+                        <div class="chart-container">
+                            <canvas id="rankingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DATA FEEDS Section -->
+            <section id="data-feeds" class="content-section space-y-8">
+                <h2 class="text-2xl font-bold text-gray-800">External Data Feed Management</h2>
+                <p class="text-gray-600">Monitor the ingestion status and last successful update time for all critical external data sources used by the VyomRaksha AI risk model.</p>
+                <div class="bg-white p-6 rounded-xl shadow-lg table-responsive">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Source</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Update</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-feeds-table" class="bg-white divide-y divide-gray-200">
+                            <!-- Data rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- RISK MODEL Section -->
+            <section id="risk-model" class="content-section space-y-8">
+                <h2 class="text-2xl font-bold text-gray-800">AI Risk Model Configuration</h2>
+                <p class="text-gray-600">Adjust the weightings used by the Multi-Variable Risk Assessment model to prioritize safety factors based on regulatory requirements.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg space-y-6">
+                        <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">Risk Factor Weighting (Total: 100%)</h3>
+                        <div id="weighting-controls" class="space-y-4">
+                            <!-- Sliders injected by JS -->
+                        </div>
+                        <div class="pt-4 border-t text-right">
+                             <button id="save-weights-btn" class="bg-teal-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-teal-700 transition-colors duration-300 shadow-md">
+                                Save Configuration
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg space-y-4">
+                        <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">Model Version & Validation</h3>
+                        <div>
+                            <label for="model-version" class="block text-sm font-medium text-gray-700">Current Model Version:</label>
+                            <select id="model-version" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-teal-500 focus:border-teal-500 sm:text-sm rounded-md">
+                                <option value="v2.1.0">v2.1.0 (Active)</option>
+                                <option value="v2.0.5">v2.0.5</option>
+                                <option value="v1.9.0">v1.9.0 (Legacy)</option>
+                            </select>
+                        </div>
+                        <div class="pt-2">
+                            <p class="text-sm font-medium text-gray-700">Latest Validation Run:</p>
+                            <p class="text-gray-600">Passed (2025-10-09)</p>
+                            <p class="text-sm font-medium text-gray-700 mt-2">Accuracy Score:</p>
+                            <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                <div class="bg-teal-600 h-2.5 rounded-full" style="width: 98.2%"></div>
+                            </div>
+                            <p class="text-sm text-gray-500 mt-1 text-right">98.2%</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MANAGEMENT Section -->
+            <section id="management" class="content-section space-y-8">
+                <h2 class="text-2xl font-bold text-gray-800">User & Fleet Management</h2>
+                <div class="flex border-b border-gray-200">
+                    <button id="tab-admins" data-table="admins" class="sub-tab-button active">Admin Users</button>
+                    <button id="tab-fleet" data-table="fleet" class="sub-tab-button">Fleet Aircraft</button>
+                </div>
+
+                <!-- Admin Users Table -->
+                <div id="admins-table-content" class="data-table-content active bg-white p-6 rounded-xl shadow-lg table-responsive">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">Registered Admin Accounts</h3>
+                        <button onclick="mockAction('Add Admin')" class="bg-teal-600 text-white py-2 px-4 rounded-lg text-sm hover:bg-teal-700 transition-colors duration-300">
+                            + Add New Admin
+                        </button>
+                    </div>
+                    {% if all_admin|length == 0 %}
+                        <div class="alert alert-secondary" role="alert">
+                            No assets to display
+                        </div>
+                    {% else %}
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sl.no</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admins-table" class="bg-white divide-y divide-gray-200">
+                            {% for admins in all_admin %}
+                            <tr>
+                                <th scope="row">{{loop.index}}</th>
+                                <td>{{admins.EID}}</td>
+                                <td>{{admins.Name}}</td>
+                                <td>{{admins.Email}}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                                    <button onclick="mockAction('Modify Aircraft: ${item.tail}')" class="text-blue-600 hover:text-blue-800 transition-colors text-xs">Modify</button>
+                                    <button onclick="mockAction('Delete Aircraft: ${item.tail}')" class="text-red-600 hover:text-red-800 transition-colors text-xs">Delete</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Fleet Aircraft Table -->
+                <div id="fleet-table-content" class="data-table-content bg-white p-6 rounded-xl shadow-lg table-responsive">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">Monitored Fleet Aircraft</h3>
+                        <button onclick="mockAction('Add Aircraft')" class="bg-teal-600 text-white py-2 px-4 rounded-lg text-sm hover:bg-teal-700 transition-colors duration-300">
+                            + Add New Aircraft
+                        </button>
+                    </div>
+                    {% if all_fleet|length == 0 %}
+                        <div class="alert alert-secondary" role="alert">
+                            No assets to display
+                        </div>
+                    {% else %}
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sl.no</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">C_Code</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">C_Name</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">C_Email</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Flight_Type</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Flight_Model</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Flight_No</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fleet-table" class="bg-white divide-y divide-gray-200">
+                            {% for fleets in all_fleet %}
+                            <tr>
+                                <th scope="row">{{loop.index}}</th>
+                                <td>{{fleets.c_code}}</td>
+                                <td>{{fleets.c_name}}</td>
+                                <td>{{fleets.c_email}}</td>
+                                <td>{{fleets.flight_type}}</td>
+                                <td>{{fleets.flight_model}}</td>
+                                <td>{{fleets.flight_no}}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                                    <button onclick="mockAction('Modify Aircraft: ${item.tail}')" class="text-blue-600 hover:text-blue-800 transition-colors text-xs">Modify</button>
+                                    <button onclick="mockAction('Delete Aircraft: ${item.tail}')" class="text-red-600 hover:text-red-800 transition-colors text-xs">Delete</button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- END MANAGEMENT Section -->
+
+        </div>
+    </div>
+
+    <!-- ADD ADMIN / FLEET MODAL -->
+<div id="popup-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-lg shadow-xl w-96 p-6 relative">
+    <h2 id="popup-title" class="text-xl font-semibold mb-4">Add New</h2>
+
+    <form method="POST" id="popup-form" class="space-y-4">
+      <!-- Dynamic form fields will appear here -->
+    </form>
+
+    <div class="flex justify-end space-x-3 mt-6">
+      <button id="cancel-popup" type="button" class="bg-gray-300 hover:bg-gray-400 text-gray-800 py-2 px-4 rounded-lg">
+        Cancel
+      </button>
+      <button id="save-popup" type="submit" class="bg-teal-600 hover:bg-teal-700 text-white py-2 px-4 rounded-lg">
+        Save
+      </button>
+    </div>
+  </div>
+</div>
+
+
+    <script src="{{url_for('static', filename='js/admin.js')}}">
+        
+    </script>
+</body>
+</html>

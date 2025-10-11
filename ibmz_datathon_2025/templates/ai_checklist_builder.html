@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VyomRaksha AI | Checklist Builder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ai_checklist_builder.css') }}">
+</head>
+<body class="antialiased bg-gray-50 text-gray-800">
+  <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-md">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <span class="text-3xl text-teal-600 transform -rotate-45">&#9992;</span>
+        <div class="text-2xl font-bold text-gray-800 leading-none">
+          <span class="text-teal-700">Vyom</span><span class="text-gray-800">Raksha AI</span>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4">
+        <a
+          href="{{url_for('learning')}}"
+          class="text-gray-600 hover:text-teal-600 font-medium py-2"
+          >&larr; Back to Learning Center</a
+        >
+      </div>
+    </nav>
+  </header>
+
+  <main class="container mx-auto px-6 py-12">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h1 class="text-4xl font-extrabold text-gray-800">
+          AI-Powered Scenario & Checklist Trainer
+        </h1>
+        <p class="mt-2 text-lg text-gray-600">
+          Generate a training scenario or enter your own, then create a prioritized, AI-driven
+          action checklist.
+        </p>
+      </div>
+
+      <!-- Scenario Generation -->
+      <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 mb-8">
+        <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">
+          Start Here: Get a Scenario
+        </h2>
+        <p class="text-center text-gray-600 mb-6">
+          Let the AI create a realistic training scenario for you.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="w-full sm:w-auto">
+            <label for="complexity-level" class="sr-only">Complexity Level</label>
+            <select
+              id="complexity-level"
+              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition"
+            >
+              <option value="Standard">Standard Complexity</option>
+              <option value="Complex">Complex (Multiple Factors)</option>
+              <option value="Multi-System Failure">Multi-System Failure</option>
+            </select>
+          </div>
+          <button
+            id="generate-scenario-btn"
+            class="w-full sm:w-auto bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors duration-300 shadow-md flex items-center justify-center space-x-2"
+          >
+            <span>✨</span>
+            <span>Generate Scenario for Me</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Checklist Section -->
+      <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-200">
+        <div class="space-y-6">
+          <div>
+            <label
+              for="scenario-input"
+              class="block text-lg font-semibold text-gray-700 mb-2"
+              >Emergency Scenario</label
+            >
+            <textarea
+              id="scenario-input"
+              rows="5"
+              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition"
+              placeholder="e.g., Engine fire on aircraft A320 during cruise at FL350, over mountainous terrain. (Or generate one above!)"
+            ></textarea>
+          </div>
+          <div>
+            <button
+              id="generate-checklist-btn"
+              class="w-full bg-teal-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-teal-700 transition-colors duration-300 shadow-md flex items-center justify-center space-x-2"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                />
+              </svg>
+              <span>Generate Checklist</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="result-container" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <!-- Checklist -->
+        <div
+          id="checklist-column"
+          class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 min-h-[10rem] flex flex-col items-center justify-center"
+        >
+          <div id="placeholder" class="text-center text-gray-500">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="mx-auto h-12 w-12 text-gray-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+              />
+            </svg>
+            <p class="mt-2 font-medium">Your generated checklist will appear here.</p>
+          </div>
+          <div id="loader-checklist" class="loader hidden"></div>
+          <div id="checklist-result" class="w-full"></div>
+          <div id="error-message-checklist" class="text-red-600 font-medium hidden"></div>
+          <button
+            id="debrief-btn"
+            class="hidden mt-6 w-full bg-purple-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-purple-700 transition-colors duration-300 shadow-md flex items-center justify-center space-x-2"
+          >
+            <span>✨</span>
+            <span>De-brief This Scenario</span>
+          </button>
+        </div>
+
+        <!-- Debrief -->
+        <div
+          id="debrief-column"
+          class="bg-white p-8 rounded-xl shadow-lg border border-gray-200 min-h-[10rem] flex flex-col items-center justify-center hidden"
+        >
+          <div id="placeholder-debrief" class="text-center text-gray-500">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="mx-auto h-12 w-12 text-gray-400"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                d="M10 2a6 6 0 00-6 6v3.586l-1.707 1.707A1 1 0 003 15v1a1 1 0 001 1h12a1 1 0 001-1v-1a1 1 0 00-.293-.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"
+              />
+            </svg>
+            <p class="mt-2 font-medium">Awaiting de-brief analysis...</p>
+          </div>
+          <div id="loader-debrief" class="loader hidden"></div>
+          <div id="debrief-result" class="w-full text-gray-700 text-left"></div>
+          <div id="error-message-debrief" class="text-red-600 font-medium hidden"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/ai_checklist_builder.js') }}"></script>
+</body>
+</html>

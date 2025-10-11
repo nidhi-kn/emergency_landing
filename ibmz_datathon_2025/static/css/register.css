@@ -1,0 +1,22 @@
+body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Fallback color: slate-50 */
+            /* New "Blueprint" background with subtle grid pattern */
+            background-image:
+                linear-gradient(rgba(203, 213, 225, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(203, 213, 225, 0.5) 1px, transparent 1px),
+                radial-gradient(ellipse at top, #e0f2fe, transparent 70%),
+                radial-gradient(ellipse at bottom, #bae6fd, transparent 80%);
+            background-size: 20px 20px, 20px 20px, 100% 100%, 100% 100%;
+            background-attachment: fixed;
+        }
+        /* Custom class to handle placeholder color in select */
+        select:required:invalid {
+            color: #94a3b8; /* slate-400 */
+        }
+        option[value=""][disabled] {
+            display: none;
+        }
+        option {
+            color: #0f172a; /* slate-900 */
+        }

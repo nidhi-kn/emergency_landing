@@ -1,0 +1,102 @@
+body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* Light background for admin panel */
+            color: #1e293b;
+        }
+        .sidebar-link {
+            transition: all 0.2s ease;
+        }
+        .sidebar-link.active {
+            background-color: #0d9488;
+            color: white;
+            border-left: 4px solid #14b8a6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 40vh;
+        }
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .sub-tab-button {
+            padding: 0.5rem 1rem;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .sub-tab-button.active {
+            border-bottom: 2px solid #0d9488;
+            color: #0d9488;
+        }
+        .data-table-content {
+            display: none;
+        }
+        .data-table-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Make sidebar collapsible on smaller screens */
+@media (max-width: 768px) {
+  aside {
+    position: fixed;
+    width: 80%;
+    max-width: 250px;
+    height: 100%;
+    left: -100%;
+    top: 0;
+    z-index: 50;
+    transition: left 0.3s ease;
+  }
+  aside.open {
+    left: 0;
+  }
+
+  /* Add a backdrop when sidebar is open */
+  .sidebar-overlay {
+    display: none;
+  }
+  .sidebar-overlay.active {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 40;
+  }
+
+  /* Adjust main content when sidebar is open */
+
+
+  /* Adjust typography and spacing */
+  header h1 {
+    font-size: 1.25rem;
+  }
+
+  .p-8 {
+    padding: 1rem !important;
+  }
+
+  /* Chart containers shrink nicely */
+  .chart-container {
+    height: 250px;
+    max-width: 100%;
+  }
+}
+
+/* Responsive tables: allow scroll */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

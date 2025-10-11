@@ -1,0 +1,56 @@
+body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fa;
+      color: #1a202c;
+    }
+    .section-header {
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 2rem;
+      padding-bottom: 0.5rem;
+    }
+    .card-link {
+      transition: all 0.3s ease;
+    }
+    .card-link:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    #chatbot-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+    #chat-window {
+      width: 300px;
+      height: 400px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+      transform: scale(0);
+      opacity: 0;
+      transform-origin: bottom right;
+      flex-shrink: 0;
+    }
+    #chat-window.open {
+      transform: scale(1);
+      opacity: 1;
+    }
+    #chatbot-icon {
+      width: 60px;
+      height: 60px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease-in-out;
+    }
+    #chatbot-icon:hover {
+      transform: scale(1.05);
+    }
+    .message-user {
+      background-color: #e0f7fa;
+      border-radius: 10px 10px 0 10px;
+      align-self: flex-end;
+    }
+    .message-ai {
+      background-color: #f1f5f9;
+      border-radius: 10px 10px 10px 0;
+      align-self: flex-start;
+    }

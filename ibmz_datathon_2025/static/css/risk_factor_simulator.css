@@ -1,0 +1,28 @@
+body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for slider tracks */
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #d1d5db; /* gray-300 */
+        }
+        input[type="range"]::-moz-range-track {
+            background: #d1d5db; /* gray-300 */
+        }
+        /* Custom styles for slider thumbs */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #0d9488; /* teal-600 */
+            cursor: pointer;
+            border-radius: 50%;
+            margin-top: -6px; /* Center thumb on track */
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #0d9488; /* teal-600 */
+            cursor: pointer;
+            border-radius: 50%;
+        }
