@@ -1,3 +1,0 @@
-.python-version
-mise.toml
-.mise.toml
