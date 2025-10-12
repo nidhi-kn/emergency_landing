@@ -1,4 +1,4 @@
-IBMZ_datathon_ML_jupyter:
+Folder 1 - IBMZ_datathon_ML_jupyter:
 This File has complete ML for our project and can be executed directly on Jupyter , LinuxONE
 You can tweak/Edit the input values in main function and the input values are :
 if __name__ == "__main__":
@@ -15,3 +15,5 @@ if __name__ == "__main__":
         include_weather=True
     )
 
+Folder 2 -ibmz_datathon_2025:
+This folder is to execute complete front-end and back-end using Flask 
