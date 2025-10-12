@@ -1,5 +1,8 @@
 Folder 1 - IBMZ_datathon_ML_jupyter:
 This File has complete ML for our project and can be executed directly on Jupyter , LinuxONE
+
+Run Jupyter File : IBMz_Run.ipynb
+
 You can tweak/Edit the input values in main function and the input values are :
 if __name__ == "__main__":
     # Example 1: Emergency landing near Bangalore
@@ -17,8 +20,15 @@ if __name__ == "__main__":
 
 Folder 2 -ibmz_datathon_2025:
 This folder is to execute complete front-end and back-end using Flask
-1.Download all the requirments :
+Create a .env file in the root directory of the project and add the following line:
+DATABASE_URL='postgresql://neondb_owner:npg_gmXONFzK93ZR@ep-bold-truth-a12zfkza-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require'
+GOOGLE_API_KEY='AIzaSyCawCBx7WWrO8bdl1R0W-y8CC3Vpbz8e3U'
+
+
+Download all the requirments :
+
 For ML:
+
 tensorflow
 pandas==2.2.2
 numpy==2.0.1
@@ -73,3 +83,7 @@ tzdata==2025.2
 urllib3==2.4.0
 Werkzeug==3.1.3
 
+Run main.py and open the link.
+For Login IN:
+UserID:1000
+Password:12345678
