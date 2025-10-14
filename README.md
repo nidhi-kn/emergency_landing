@@ -36,7 +36,9 @@ if __name__ == "__main__":
         include_weather=True
     )
 ```
+The output shown will tell you the top airports which is best for landing according to the aeroplane's situation( fuel capacity , glide ratio , location) 
 
+---
 Folder 2 -ibmz_datathon_2025:
 ### 🌐 Environment Setup
 
